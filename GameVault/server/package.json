@@ -1,0 +1,32 @@
+{
+  "name": "gamevault-server",
+  "version": "1.0.0",
+  "description": "REST API for the GameVault video game collection manager",
+  "main": "dist/app.js",
+  "scripts": {
+  "dev": "tsx watch src/app.ts",
+  "build": "tsc",
+  "start": "node dist/app.js"
+},
+  "keywords": [
+    "express",
+    "typescript",
+    "mysql",
+    "rest-api"
+  ],
+  "author": "Jose Perdomo",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "mysql2": "^3.22.6"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.1.1",
+    "tsx": "^4.23.0",
+    "typescript": "^7.0.2"
+  }
+}
