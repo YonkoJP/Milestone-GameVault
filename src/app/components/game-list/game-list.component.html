@@ -1,0 +1,30 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div><h1 class="h2 mb-1">Game Collection</h1><p class="text-body-secondary mb-0">Browse and manage every game in your vault.</p></div>
+  <a class="btn btn-primary" routerLink="/games/new">+ Add Game</a>
+</div>
+
+<form class="card card-body shadow-sm mb-4" (ngSubmit)="loadGames()">
+  <div class="row g-3 align-items-end">
+    <div class="col-md-4"><label class="form-label" for="titleFilter">Search title</label><input id="titleFilter" class="form-control" [(ngModel)]="titleFilter" name="titleFilter" placeholder="Example: Halo"></div>
+    <div class="col-md-3"><label class="form-label" for="platformFilter">Platform</label><input id="platformFilter" class="form-control" [(ngModel)]="platformFilter" name="platformFilter" placeholder="Example: Xbox"></div>
+    <div class="col-md-3"><label class="form-label" for="genreFilter">Genre</label><input id="genreFilter" class="form-control" [(ngModel)]="genreFilter" name="genreFilter" placeholder="Example: RPG"></div>
+    <div class="col-md-2 d-grid gap-2"><button class="btn btn-outline-primary" type="submit">Filter</button><button class="btn btn-outline-secondary" type="button" (click)="clearFilters()">Clear</button></div>
+  </div>
+</form>
+
+<div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+<div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+<div *ngIf="loading" class="text-center py-5"><div class="spinner-border" role="status"></div><p class="mt-2">Loading games...</p></div>
+
+<div *ngIf="!loading && !errorMessage && games.length === 0" class="card card-body text-center py-5 shadow-sm"><h2 class="h4">No games found</h2><p class="text-body-secondary">Add your first game or change the filters.</p><div><a class="btn btn-primary" routerLink="/games/new">Add Game</a></div></div>
+
+<div *ngIf="!loading && games.length > 0" class="table-responsive shadow-sm rounded">
+<table class="table table-hover align-middle mb-0 bg-white">
+  <thead class="table-dark"><tr><th>Title</th><th>Platform</th><th>Genre</th><th>Year</th><th>Rating</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
+  <tbody><tr *ngFor="let game of games">
+    <td class="fw-semibold">{{ game.title }}</td><td>{{ game.platform }}</td><td>{{ game.genre }}</td><td>{{ game.release_year ?? '—' }}</td><td>{{ game.user_rating ?? '—' }}</td>
+    <td><span class="badge" [class.text-bg-success]="game.completed" [class.text-bg-warning]="!game.completed">{{ game.completed ? 'Completed' : 'Backlog' }}</span></td>
+    <td class="text-end text-nowrap"><a class="btn btn-sm btn-outline-primary me-1" [routerLink]="['/games', game.game_id]">View</a><a class="btn btn-sm btn-outline-secondary me-1" [routerLink]="['/games/edit', game.game_id]">Edit</a><button class="btn btn-sm btn-outline-danger" type="button" (click)="deleteGame(game)">Delete</button></td>
+  </tr></tbody>
+</table>
+</div>

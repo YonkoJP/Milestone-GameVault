@@ -1,0 +1,14 @@
+<div *ngIf="loading" class="text-center py-5"><div class="spinner-border" role="status"></div></div>
+<div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+<div *ngIf="game" class="card shadow-sm">
+  <div class="card-header bg-dark text-white d-flex flex-wrap justify-content-between align-items-center gap-2"><h1 class="h3 mb-0">{{ game.title }}</h1><span class="badge" [class.text-bg-success]="game.completed" [class.text-bg-warning]="!game.completed">{{ game.completed ? 'Completed' : 'Backlog' }}</span></div>
+  <div class="card-body"><div class="row g-4">
+    <div class="col-md-6"><h2 class="h6 text-uppercase text-body-secondary">Platform</h2><p>{{ game.platform }}</p></div>
+    <div class="col-md-6"><h2 class="h6 text-uppercase text-body-secondary">Genre</h2><p>{{ game.genre }}</p></div>
+    <div class="col-md-6"><h2 class="h6 text-uppercase text-body-secondary">Release year</h2><p>{{ game.release_year ?? 'Not provided' }}</p></div>
+    <div class="col-md-6"><h2 class="h6 text-uppercase text-body-secondary">Purchase date</h2><p>{{ game.purchase_date ? (game.purchase_date | date:'longDate') : 'Not provided' }}</p></div>
+    <div class="col-md-6"><h2 class="h6 text-uppercase text-body-secondary">User rating</h2><p>{{ game.user_rating ?? 'Not rated' }}<span *ngIf="game.user_rating !== null && game.user_rating !== undefined"> / 10</span></p></div>
+    <div class="col-12"><h2 class="h6 text-uppercase text-body-secondary">Notes</h2><p class="mb-0">{{ game.notes || 'No notes provided.' }}</p></div>
+  </div></div>
+  <div class="card-footer d-flex flex-wrap gap-2"><a class="btn btn-outline-secondary" routerLink="/games">Back</a><a class="btn btn-primary" [routerLink]="['/games/edit', game.game_id]">Edit</a><button class="btn btn-danger ms-sm-auto" type="button" (click)="deleteGame()">Delete</button></div>
+</div>
